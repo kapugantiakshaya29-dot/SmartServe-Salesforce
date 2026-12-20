@@ -1,0 +1,110 @@
+<template>
+    <lightning-card
+        title="SmartServe Escalation History"
+        icon-name="standard:incident">
+
+        <div class="panel-container">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading escalation history"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:else>
+
+                <template lwc:if={error}>
+                    <div class="error-message">
+                        Unable to load escalation history.
+                        Check Apex access and permissions.
+                    </div>
+                </template>
+
+                <template lwc:else>
+
+                    <template lwc:if={hasRecords}>
+
+                        <div class="summary-section">
+                            <div>
+                                <p>Total Escalations</p>
+                                <h2>{recordCount}</h2>
+                            </div>
+                        </div>
+
+                        <template
+                            for:each={escalations}
+                            for:item="item">
+
+                            <div class="escalation-card"
+                                 key={item.Id}>
+
+                                <div class="card-header">
+                                    <div>
+                                        <h3>{item.Name}</h3>
+                                        <p>{item.Escalation_Level__c}</p>
+                                    </div>
+
+                                    <span class="level-badge">
+                                        Escalated
+                                    </span>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span>Assigned To</span>
+                                    <strong>{item.assignedUser}</strong>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span>Escalation Date</span>
+                                    <lightning-formatted-date-time
+                                        value={item.Escalation_Date__c}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </div>
+
+                                <div class="notes-section">
+                                    <p>Reason</p>
+                                    <div>{item.Reason__c}</div>
+                                </div>
+
+                                <div class="notes-section">
+                                    <p>Resolution Notes</p>
+                                    <div>
+                                        {item.Resolution_Notes__c}
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </template>
+
+                    </template>
+
+                    <template lwc:else>
+                        <div class="empty-message">
+                            <lightning-icon
+                                icon-name="utility:info"
+                                size="large">
+                            </lightning-icon>
+
+                            <h3>No Escalation History</h3>
+
+                            <p>
+                                No escalation records have been
+                                created for this Case yet.
+                            </p>
+                        </div>
+                    </template>
+
+                </template>
+
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

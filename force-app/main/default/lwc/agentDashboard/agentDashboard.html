@@ -1,0 +1,90 @@
+<template>
+    <lightning-card
+        title="SmartServe Agent Dashboard"
+        icon-name="standard:service_appointment">
+
+        <div class="dashboard-container">
+
+            <!-- Show dashboard only after data loads -->
+            <template lwc:if={dashboard}>
+
+                <lightning-layout multiple-rows>
+
+                    <lightning-layout-item
+                        size="12" medium-device-size="3" padding="around-small">
+                        <div class="dashboard-card total-card">
+                            <p>Total Cases</p>
+                            <h1>{dashboard.totalCases}</h1>
+                        </div>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item
+                        size="12" medium-device-size="3" padding="around-small">
+                        <div class="dashboard-card open-card">
+                            <p>Open Cases</p>
+                            <h1>{dashboard.openCases}</h1>
+                        </div>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item
+                        size="12" medium-device-size="3" padding="around-small">
+                        <div class="dashboard-card escalated-card">
+                            <p>Escalated Cases</p>
+                            <h1>{dashboard.escalatedCases}</h1>
+                        </div>
+                    </lightning-layout-item>
+
+                    <lightning-layout-item
+                        size="12" medium-device-size="3" padding="around-small">
+                        <div class="dashboard-card closed-card">
+                            <p>Closed Cases</p>
+                            <h1>{dashboard.closedCases}</h1>
+                        </div>
+                    </lightning-layout-item>
+
+                </lightning-layout>
+
+                <div class="table-section">
+
+                    <div class="table-header">
+                        <h2>Recent Support Cases</h2>
+
+                        <lightning-button
+                            label="Refresh"
+                            icon-name="utility:refresh"
+                            onclick={handleRefresh}>
+                        </lightning-button>
+                    </div>
+
+                    <lightning-datatable
+                        key-field="Id"
+                        data={recentCases}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+
+                </div>
+
+            </template>
+
+            <!-- Loading message -->
+            <template lwc:else>
+                <template lwc:if={error}>
+                    <div class="error-message">
+                        Unable to load dashboard information.
+                        Please check Apex access and field permissions.
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <lightning-spinner
+                        alternative-text="Loading dashboard"
+                        size="medium">
+                    </lightning-spinner>
+                </template>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

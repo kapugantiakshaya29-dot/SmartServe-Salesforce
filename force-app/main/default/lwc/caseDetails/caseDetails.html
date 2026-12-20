@@ -1,0 +1,51 @@
+<template>
+    <lightning-card
+        title="SmartServe Case Details"
+        icon-name="standard:case">
+
+        <div class="details-container">
+
+            <template lwc:if={recordId}>
+
+                <div class="header-section">
+                    <div>
+                        <h2>Case Information</h2>
+                        <p>View and update customer support details.</p>
+                    </div>
+
+                    <lightning-button
+                        label={buttonLabel}
+                        icon-name="utility:edit"
+                        onclick={handleEdit}>
+                    </lightning-button>
+                </div>
+
+                <lightning-record-form
+                    record-id={recordId}
+                    object-api-name={objectApiName}
+                    fields={fields}
+                    columns="2"
+                    mode={mode}
+                    onsuccess={handleSuccess}
+                    oncancel={handleCancel}
+                    onerror={handleError}>
+                </lightning-record-form>
+
+                <template lwc:if={errorMessage}>
+                    <div class="error-message">
+                        {errorMessage}
+                    </div>
+                </template>
+
+            </template>
+
+            <template lwc:else>
+                <div class="empty-message">
+                    Open this component on an individual Case record
+                    to view its details.
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

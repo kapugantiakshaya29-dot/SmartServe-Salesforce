@@ -1,0 +1,113 @@
+<template>
+    <lightning-card
+        title="SmartServe - Customer Complaint Form"
+        icon-name="standard:case">
+
+        <div class="form-container">
+
+            <template lwc:if={isSubmitted}>
+                <div class="success-section">
+                    <lightning-icon
+                        icon-name="utility:success"
+                        variant="success"
+                        size="large">
+                    </lightning-icon>
+
+                    <h2>Complaint Submitted Successfully!</h2>
+                    <p>Your support case has been created.</p>
+                    <p class="case-reference">
+                        Case Record ID: {createdCaseId}
+                    </p>
+
+                    <lightning-button
+                        label="Submit Another Complaint"
+                        variant="brand"
+                        onclick={handleNewComplaint}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template lwc:else>
+
+                <div class="intro-section">
+                    <h2>How can we help you?</h2>
+                    <p>Please provide your details and complaint information.</p>
+                </div>
+
+                <div class="form-grid">
+
+                    <lightning-input
+                        data-id="customerName"
+                        label="Customer Name"
+                        placeholder="Enter your full name"
+                        required>
+                    </lightning-input>
+
+                    <lightning-input
+                        data-id="customerEmail"
+                        type="email"
+                        label="Email Address"
+                        placeholder="Enter your email"
+                        required>
+                    </lightning-input>
+
+                    <lightning-input
+                        data-id="subject"
+                        label="Complaint Subject"
+                        placeholder="Enter complaint subject"
+                        required>
+                    </lightning-input>
+
+                    <lightning-combobox
+                        data-id="priority"
+                        label="Priority"
+                        placeholder="Select priority"
+                        options={priorityOptions}
+                        required>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        data-id="origin"
+                        label="Case Origin"
+                        placeholder="Select case origin"
+                        options={originOptions}
+                        required>
+                    </lightning-combobox>
+
+                    <div class="description-field">
+                        <lightning-textarea
+                            data-id="description"
+                            label="Complaint Description"
+                            placeholder="Describe your issue in detail"
+                            required>
+                        </lightning-textarea>
+                    </div>
+
+                </div>
+
+                <div class="button-section">
+                    <lightning-button
+                        label="Reset"
+                        onclick={handleReset}
+                        disabled={isSubmitting}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Submit Complaint"
+                        variant="brand"
+                        onclick={handleSubmit}
+                        disabled={isSubmitting}>
+                    </lightning-button>
+                </div>
+
+                <template lwc:if={isSubmitting}>
+                    <lightning-spinner
+                        alternative-text="Submitting complaint"
+                        size="medium">
+                    </lightning-spinner>
+                </template>
+
+            </template>
+        </div>
+    </lightning-card>
+</template>

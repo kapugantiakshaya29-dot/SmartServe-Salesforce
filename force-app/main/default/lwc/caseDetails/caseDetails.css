@@ -1,0 +1,44 @@
+.details-container {
+    padding: 20px;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.header-section h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #16325c;
+}
+
+.header-section p {
+    font-size: 13px;
+    color: #666666;
+    margin-top: 5px;
+}
+
+.error-message {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fff1f1;
+    color: #ba0517;
+    border-radius: 6px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px 15px;
+    color: #666666;
+}
+
+@media screen and (max-width: 600px) {
+    .header-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

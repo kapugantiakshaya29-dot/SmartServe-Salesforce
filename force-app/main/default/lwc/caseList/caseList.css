@@ -1,0 +1,51 @@
+.main-container {
+    padding: 18px;
+}
+
+.filter-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 15px;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.reset-button {
+    padding-bottom: 2px;
+}
+
+.result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.result-heading h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.result-heading span {
+    color: #666666;
+    font-size: 13px;
+}
+
+.error-message {
+    color: #ba0517;
+    padding: 18px;
+    background: #fff1f1;
+    border-radius: 6px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #666666;
+}
+
+@media screen and (max-width: 768px) {
+    .filter-section {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,89 @@
+
+<template>
+    <lightning-card
+        title="SmartServe Case Management"
+        icon-name="standard:case">
+
+        <div class="main-container">
+
+            <div class="filter-section">
+
+                <lightning-input
+                    type="search"
+                    label="Search Cases"
+                    placeholder="Search by Case Number or Subject"
+                    value={searchTerm}
+                    onchange={handleSearch}>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Filter by Status"
+                    value={selectedStatus}
+                    options={statusOptions}
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+
+                <lightning-combobox
+                    label="Filter by Priority"
+                    value={selectedPriority}
+                    options={priorityOptions}
+                    onchange={handlePriorityChange}>
+                </lightning-combobox>
+
+                <lightning-button
+                    label="Reset Filters"
+                    onclick={handleReset}
+                    class="reset-button">
+                </lightning-button>
+
+            </div>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading cases"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:else>
+
+                <template lwc:if={error}>
+                    <div class="error-message">
+                        Unable to load cases.
+                        Check Apex access and permissions.
+                    </div>
+                </template>
+
+                <template lwc:else>
+
+                    <div class="result-heading">
+                        <h2>Support Cases</h2>
+                        <span>{caseCount} cases found</span>
+                    </div>
+
+                    <lightning-datatable
+                        key-field="Id"
+                        data={cases}
+                        columns={columns}
+                        onrowaction={handleRowAction}
+                        sorted-by={sortedBy}
+                        sorted-direction={sortedDirection}
+                        onsort={handleSort}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+
+                    <template lwc:if={noCases}>
+                        <p class="empty-message">
+                            No cases found.
+                            Try changing your filters.
+                        </p>
+                    </template>
+
+                </template>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

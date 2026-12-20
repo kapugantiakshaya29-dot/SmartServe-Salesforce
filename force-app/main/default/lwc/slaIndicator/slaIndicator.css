@@ -1,0 +1,70 @@
+.sla-container {
+    padding: 20px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    font-size: 14px;
+    color: #5c5c5c;
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.active {
+    background: #e5f5eb;
+    color: #187b43;
+}
+
+.breached {
+    background: #fde7e7;
+    color: #ba0517;
+}
+
+.countdown {
+    font-size: 32px;
+    font-weight: 700;
+    color: #16835d;
+    margin: 12px 0;
+}
+
+.description {
+    color: #666666;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.deadline-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #dddddd;
+}
+
+.message {
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.error {
+    color: #ba0517;
+    background: #fde7e7;
+}
+
+.warning {
+    color: #8a5a00;
+    background: #fff3cd;
+}

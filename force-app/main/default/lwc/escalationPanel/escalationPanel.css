@@ -1,0 +1,125 @@
+.panel-container {
+    padding: 20px;
+}
+
+.summary-section {
+    padding: 15px;
+    margin-bottom: 18px;
+    background: #f3f6fa;
+    border-radius: 8px;
+}
+
+.summary-section p {
+    font-size: 13px;
+    color: #666666;
+}
+
+.summary-section h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #16325c;
+    margin-top: 5px;
+}
+
+.escalation-card {
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+    background: #ffffff;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.card-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #16325c;
+}
+
+.card-header p {
+    margin-top: 5px;
+    color: #666666;
+    font-size: 13px;
+}
+
+.level-badge {
+    background: #fff0d9;
+    color: #8a4b00;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 13px;
+}
+
+.detail-row span {
+    color: #666666;
+}
+
+.detail-row strong {
+    color: #222222;
+}
+
+.notes-section {
+    margin-top: 16px;
+}
+
+.notes-section p {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #444444;
+}
+
+.notes-section div {
+    font-size: 13px;
+    color: #666666;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px 15px;
+    color: #666666;
+}
+
+.empty-message h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.empty-message p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.error-message {
+    padding: 15px;
+    color: #ba0517;
+    background: #fde7e7;
+    border-radius: 8px;
+}
+
+@media screen and (max-width: 600px) {
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
